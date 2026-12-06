@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play · Games Hub</title><meta name="theme-color" content="#0a0b14">
+<link rel="stylesheet" href="style.css"></head><body class="player">
+<div class="bar"><a href="./">← Hub</a><b id="t">Loading…</b><a id="nt" target="_blank" rel="noopener" class="hide-s">New tab ↗</a><button id="fs">⛶</button></div>
+<iframe id="f" allow="fullscreen; autoplay; clipboard-write; microphone; camera; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+<script src="games.js"></script>
+<script>
+const id=new URLSearchParams(location.search).get('g'),g=GAMES.find(x=>x.id===id);
+if(!g){location.replace('./')}else{
+document.title=g.name+' · Games Hub';t.textContent=g.name;nt.href=g.url;f.src=g.url;
+fs.onclick=()=>{(f.requestFullscreen||f.webkitRequestFullscreen||(()=>{})).call(f)}}
+</script></body></html>

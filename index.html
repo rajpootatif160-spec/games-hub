@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atif's Games Hub</title>
+<meta name="description" content="All of Atif's browser games in one place. Tap Play.">
+<meta name="theme-color" content="#0a0b14">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero"><div class="logo">Atif Mehmood</div><h1>Games Hub</h1>
+<p class="sub">All my browser games in one place. Pick one and hit Play. Works on phone and PC.</p>
+<div class="filters" id="filters"></div></header>
+<main><div class="grid" id="grid"></div></main>
+<footer>Made by Atif · <a href="https://github.com/rajpootatif160-spec" style="text-decoration:underline">GitHub</a></footer>
+<script src="games.js"></script>
+<script>
+const grid=document.getElementById('grid'),fl=document.getElementById('filters');
+function render(f){grid.innerHTML='';GAMES.filter(g=>f==='All'||g.tag===f).forEach(g=>{
+ const c=document.createElement('article');c.className='card';c.style.setProperty('--c',g.accent);
+ let imgs='',dots='';for(let i=1;i<=g.shots;i++){imgs+=`<img src="img/${g.id}-${i}.jpg" alt="${g.name} screenshot ${i}" loading="lazy" class="${i==1?'on':''}">`;dots+=`<i class="${i==1?'on':''}"></i>`}
+ c.innerHTML=`<a class="shot" href="play.html?g=${g.id}"><span class="tag">${g.tag}</span>${imgs}<div class="dots">${dots}</div></a>
+ <div class="body"><h2>${g.name}</h2><p>${g.desc}</p><div class="btns"><a class="play" href="play.html?g=${g.id}">▶ Play</a><a class="ext" href="${g.url}" target="_blank" rel="noopener">New tab ↗</a></div></div>`;
+ const im=[...c.querySelectorAll('img')],ds=[...c.querySelectorAll('.dots i')];let n=0;
+ const show=k=>{n=k;im.forEach((x,j)=>x.classList.toggle('on',j==k));ds.forEach((x,j)=>x.classList.toggle('on',j==k))};
+ ds.forEach((d,k)=>d.onclick=e=>{e.preventDefault();e.stopPropagation();show(k)});
+ setInterval(()=>show((n+1)%im.length),3500+Math.random()*1500);
+ grid.appendChild(c)})}
+const tags=['All',...new Set(GAMES.map(g=>g.tag))];
+tags.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';b.onclick=()=>{[...fl.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');render(t)};fl.appendChild(b)});
+render('All');
+</script></body></html>
