@@ -4,17 +4,18 @@ const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 
 const img=(g,n,sm)=>`img/${g.id}-${n}${sm?'-sm':''}.webp`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isMP=g=>g.modes.includes('Multiplayer');
-const href=g=>`play.html?g=${g.id}`;
+const href=g=>g.url;
+const details=g=>`details.html?g=${g.id}`;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 function card(g,i){
-  const c=document.createElement('a');c.className='card';c.href=href(g);c.style.setProperty('--c',g.accent);c.style.animationDelay=Math.min(i,10)*55+'ms';
-  c.dataset.id=g.id;c.setAttribute('aria-label','Play '+g.name);
-  c.innerHTML=`<div class="thumb"><img class="on" src="${img(g,1,1)}" alt="${esc(g.name)} gameplay screenshot" width="640" height="360" loading="lazy" decoding="async">
+  const c=document.createElement('article');c.className='card';c.style.setProperty('--c',g.accent);c.style.animationDelay=Math.min(i,10)*55+'ms';
+  c.dataset.id=g.id;
+  c.innerHTML=`<a class="thumb" href="${esc(g.url)}" aria-label="Play ${esc(g.name)}"><img class="on" src="${img(g,1,1)}" alt="${esc(g.name)} gameplay screenshot" width="640" height="360" loading="lazy" decoding="async">
    <span class="glasstag g">${esc(g.genres[0])}</span>${isMP(g)?'<span class="glasstag mp">Multiplayer</span>':''}
-   <span class="prog">${Array.from({length:g.shots},(_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span><span class="playfab">${PLAY}</span></div>
-   <div class="cbody"><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p>
-   <div class="cmeta"><div class="tags">${g.genres.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="plat">${esc(g.platform)}</span></div></div>`;
+   <span class="prog">${Array.from({length:g.shots},(_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span><span class="playfab">${PLAY}</span></a>
+   <div class="cbody"><h3><a href="${esc(g.url)}">${esc(g.name)}</a></h3><p>${esc(g.desc)}</p>
+   <div class="cmeta"><div class="tags">${g.genres.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><a class="dlink" href="${details(g)}">Details</a></div></div>`;
   // video-like preview: cycle screenshots on hover
   const th=$('.thumb',c);let timer,k=0,built=false;
   const show=n=>{k=n;$$('.thumb img',c).forEach((im,j)=>im.classList.toggle('on',j===n));$$('.prog i',c).forEach((p,j)=>p.classList.toggle('on',j<=n))};
@@ -38,7 +39,7 @@ if(home){
     s.innerHTML=`<img class="bg" src="${img(g,1)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async" width="1280" height="720">
      <div class="copy"><span class="eyebrow"><i></i>Featured</span><h2>${esc(g.name)}</h2><p class="tl">${esc(g.tagline)}</p>
      <div class="tags">${g.genres.concat(g.modes).map(t=>`<span class="tag${t==='Multiplayer'?' mp':''}">${esc(t)}</span>`).join('')}</div>
-     <div class="actions"><a class="btn primary" href="${href(g)}">${PLAY}Play now</a><a class="btn glass" href="#games" data-more>Browse all games</a></div></div>`;
+     <div class="actions"><a class="btn primary" href="${href(g)}">${PLAY}Play now</a><a class="btn glass" href="${details(g)}">Details</a></div></div>`;
     slides.appendChild(s);
     const p=document.createElement('button');p.className='pick'+(i?'':' on');p.type='button';p.setAttribute('aria-label','Show '+g.name);
     p.innerHTML=`<img src="${img(g,1,1)}" alt="" loading="lazy" width="84" height="48"><div><b>${esc(g.name)}</b><span>${esc(g.genres[0])}${isMP(g)?' · Multiplayer':''}</span></div><i class="bar"></i>`;
@@ -75,35 +76,20 @@ if(home){
   $('#statn').textContent=G.length;
 }
 
-/* ---------- play ---------- */
-const stage=$('#stage');
-if(stage){
+/* ---------- details (no iframe; Play always goes to the game) ---------- */
+const det=$('#about');
+if(det && !$('#grid')){
   const id=new URLSearchParams(location.search).get('g'),g=G.find(x=>x.id===id);
   if(!g){location.replace('./')}else{
-    document.title=`${g.name} – Play free in your browser | Arcadia`;
-    $('meta[name=description]').content=g.tagline+' '+g.desc;
-    const share=location.origin+location.pathname.replace(/play\.html$/,'')+'g/'+g.id+'/';
+    document.title=`${g.name} – Details | Arcadia`;
+    const md=$('meta[name=description]'); if(md) md.content=g.tagline+' '+g.desc;
     $('#t').textContent=g.name;
     $('#tags').innerHTML=g.genres.concat(g.modes).map(t=>`<span class="tag${t==='Multiplayer'?' mp':''}">${esc(t)}</span>`).join('');
-    $('#ld').innerHTML=`<img src="${img(g,1,1)}" alt=""><div class="spin"></div><b>Loading ${esc(g.name)}…</b><a id="slow" href="${g.url}" target="_blank" rel="noopener">Taking long? Open in a new tab ↗</a>`;
-    $('#nt').href=g.url;$('#about').textContent=g.desc;$('#how').textContent=g.controls;
+    $('#about').textContent=g.desc; $('#how').textContent=g.controls;
     $('#meta').innerHTML=[['Genre',g.genres.join(', ')],['Mode',g.modes.join(' · ')],['Platform',g.platform],['Price','Free · no install']].map(([k,v])=>`<div class="kv"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
-    const f=$('#f');f.setAttribute('title',g.name);f.setAttribute('allow','fullscreen; autoplay; clipboard-write; gamepad; accelerometer; gyroscope; microphone; camera');
-    const slow=setTimeout(()=>$('#slow').classList.add('show'),7000);
-    f.addEventListener('load',()=>{clearTimeout(slow);$('#ld').classList.add('off')},{once:true});
-    f.src=g.url;
-    $('#rl').onclick=()=>{$('#ld').classList.remove('off');f.src=g.url;f.addEventListener('load',()=>$('#ld').classList.add('off'),{once:true})};
-    // fullscreen (with iOS fallback)
-    const fsEl=document.fullscreenElement!==undefined;
-    const enter=()=>{if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>stage.classList.add('pfs'));else if(stage.webkitRequestFullscreen)stage.webkitRequestFullscreen();else stage.classList.add('pfs')};
-    const exit=()=>{stage.classList.remove('pfs');if(document.fullscreenElement)document.exitFullscreen()};
-    $('#fs').onclick=()=>{(document.fullscreenElement||stage.classList.contains('pfs'))?exit():enter()};
-    $('#xfs').onclick=exit;
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('pfs'))exit()});
-    const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)};
-    $('#sh').onclick=async()=>{try{if(navigator.share){await navigator.share({title:g.name+' on Arcadia',text:g.tagline,url:share})}else{await navigator.clipboard.writeText(share);toast('Link copied')}}catch(e){}};
-    // more games
-    const row=$('#row');G.filter(x=>x.id!==g.id).forEach((x,i)=>row.appendChild(card(x,i)));
+    $$('#play, #play2').forEach(a=>{a.href=g.url});
+    const cov=$('#cover'); if(cov){cov.src=img(g,1); cov.alt=g.name+' screenshot'}
+    const row=$('#row'); if(row) G.filter(x=>x.id!==g.id).forEach((x,i)=>row.appendChild(card(x,i)));
   }
 }
 })();

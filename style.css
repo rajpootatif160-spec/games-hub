@@ -102,6 +102,7 @@ img{display:block;max-width:100%}
 .card{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;animation:rise .6s both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .card:hover{transform:translateY(-6px);border-color:rgba(120,150,255,.45);box-shadow:0 26px 50px -20px rgba(0,0,0,.85),0 0 0 1px rgba(120,150,255,.12),0 24px 60px -28px var(--c,#5b7cfa)}
+a.thumb{display:block}
 .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(110deg,#121826 8%,#1a2236 18%,#121826 33%);background-size:200% 100%;animation:shim 1.4s linear infinite}
 @keyframes shim{to{background-position-x:-200%}}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -208,3 +209,11 @@ body.pp{background-image:radial-gradient(1000px 420px at 20% -10%,rgba(91,124,25
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.slide img.bg{transform:none!important}}
 .slides{position:absolute;inset:0}
 @media (max-width:560px){.tact .fl{display:none}.tact #fs{width:40px;padding:0}.tbar .back{order:1}.tact{order:2}.tt{order:3}}
+.cbody h3 a{color:inherit}
+.dlink{color:var(--dim);font-size:12.5px;font-weight:500;white-space:nowrap;border-bottom:1px solid transparent}
+.dlink:hover{color:var(--text);border-color:var(--muted)}
+.cover{position:relative;display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#05070b;aspect-ratio:16/9;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,9,15,.72))}
+.cover .btn{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);box-shadow:0 14px 32px -8px rgba(60,130,250,.8)}
+@media (max-width:560px){.cover{border-radius:16px;aspect-ratio:16/10}.cover .btn{bottom:16px}}
