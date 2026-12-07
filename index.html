@@ -1,28 +1,38 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atif's Games Hub</title>
-<meta name="description" content="All of Atif's browser games in one place. Tap Play.">
-<meta name="theme-color" content="#0a0b14">
-<link rel="stylesheet" href="style.css"></head><body>
-<header class="hero"><div class="logo">Atif Mehmood</div><h1>Games Hub</h1>
-<p class="sub">All my browser games in one place. Pick one and hit Play. Works on phone and PC.</p>
-<div class="filters" id="filters"></div></header>
-<main><div class="grid" id="grid"></div></main>
-<footer>Made by Atif · <a href="https://github.com/rajpootatif160-spec" style="text-decoration:underline">GitHub</a></footer>
-<script src="games.js"></script>
-<script>
-const grid=document.getElementById('grid'),fl=document.getElementById('filters');
-function render(f){grid.innerHTML='';GAMES.filter(g=>f==='All'||g.tag===f).forEach(g=>{
- const c=document.createElement('article');c.className='card';c.style.setProperty('--c',g.accent);
- let imgs='',dots='';for(let i=1;i<=g.shots;i++){imgs+=`<img src="img/${g.id}-${i}.jpg" alt="${g.name} screenshot ${i}" loading="lazy" class="${i==1?'on':''}">`;dots+=`<i class="${i==1?'on':''}"></i>`}
- c.innerHTML=`<a class="shot" href="play.html?g=${g.id}"><span class="tag">${g.tag}</span>${imgs}<div class="dots">${dots}</div></a>
- <div class="body"><h2>${g.name}</h2><p>${g.desc}</p><div class="btns"><a class="play" href="play.html?g=${g.id}">▶ Play</a><a class="ext" href="${g.url}" target="_blank" rel="noopener">New tab ↗</a></div></div>`;
- const im=[...c.querySelectorAll('img')],ds=[...c.querySelectorAll('.dots i')];let n=0;
- const show=k=>{n=k;im.forEach((x,j)=>x.classList.toggle('on',j==k));ds.forEach((x,j)=>x.classList.toggle('on',j==k))};
- ds.forEach((d,k)=>d.onclick=e=>{e.preventDefault();e.stopPropagation();show(k)});
- setInterval(()=>show((n+1)%im.length),3500+Math.random()*1500);
- grid.appendChild(c)})}
-const tags=['All',...new Set(GAMES.map(g=>g.tag))];
-tags.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';b.onclick=()=>{[...fl.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');render(t)};fl.appendChild(b)});
-render('All');
-</script></body></html>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arcadia – Free browser games by Atif Mehmood</title>
+<meta name="description" content="Arcadia is a free arcade of browser games: tactical shooter, chess, ludo, carrom, puzzles and more. No downloads, play instantly on phone or PC.">
+<meta name="theme-color" content="#07090f"><meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://rajpootatif160-spec.github.io/games-hub/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Arcadia"><meta property="og:title" content="Arcadia – Free browser games">
+<meta property="og:description" content="Tactical shooter, chess, ludo, carrom and puzzle games. No downloads. Play instantly on any device.">
+<meta property="og:url" content="https://rajpootatif160-spec.github.io/games-hub/"><meta property="og:image" content="https://rajpootatif160-spec.github.io/games-hub/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Arcadia – Free browser games"><meta name="twitter:description" content="Tactical shooter, chess, ludo, carrom and puzzle games. Play instantly on any device."><meta name="twitter:image" content="https://rajpootatif160-spec.github.io/games-hub/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="Arcadia home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7cfa"/><stop offset="1" stop-color="#27b9e8"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M20 8.5 31.5 31h-5.2L20 18.7 13.7 31H8.5z" fill="#fff"/><circle cx="20" cy="27.4" r="2.5" fill="#0b1020" opacity=".85"/></svg><span>Arcadia<small>BY ATIF MEHMOOD</small></span></a>
+<nav class="nav" aria-label="Main"><a href="#games">Games</a><a href="https://github.com/rajpootatif160-spec" target="_blank" rel="noopener">GitHub</a><a class="cta" href="play.html?g=strike-zone">Play Strike Zone</a></nav></div></header>
+<main class="wrap">
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured games" tabindex="0">
+ <div class="slides" id="slides"></div><div class="picker" id="picker"></div><div class="dots" id="dots"></div>
+</section>
+<div class="strip">
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg><span><b id="statn">8</b> games, all free</span></div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Instant play, no downloads</span></div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Works on phone and desktop</span></div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><span>Play online with friends</span></div>
+</div>
+<section class="browse" id="games" aria-labelledby="bh">
+ <div class="bhead"><div><h2 id="bh">All games</h2><p><span id="count">8 games</span> ready to play</p></div>
+ <label class="search"><span class="sr">Search games</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search games" autocomplete="off" spellcheck="false"><kbd>/</kbd></label></div>
+ <div class="chips" id="chips" role="tablist" aria-label="Filter by category"></div>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty"><b>No games found</b>Try another word or pick a different category.</div>
+</section>
+</main>
+<footer><div class="wrap"><div class="logo" style="font-size:17px">Arcadia</div><span>Made with care by Atif Mehmood · Perfect Next</span><div class="links"><a href="https://github.com/rajpootatif160-spec" target="_blank" rel="noopener">GitHub</a><a href="#top" onclick="scrollTo({top:0})">Back to top</a></div></div></footer>
+<script src="games.js"></script><script src="app.js?v=2"></script>
+</body></html>
